@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sentinel · Multi-camera Incident Monitor</title>
+<meta name="description" content="In-browser multi-camera incident monitoring: object detection, multi-object tracking, zone rules (intrusion, loitering, falls, crowding, unattended bags) and an operator alert queue. No server, no uploads.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230b1220'/><circle cx='32' cy='32' r='14' fill='none' stroke='%2322d3ee' stroke-width='6'/><circle cx='32' cy='32' r='5' fill='%2322d3ee'/></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="bar">
+  <div class="brand"><span class="logo"></span>Sentinel <small>incident monitor</small></div>
+  <div class="bar-stats" id="stats"></div>
+  <div class="bar-actions">
+    <button id="addSim">+ Simulated camera</button>
+    <button id="addCam">+ Webcam</button>
+    <label class="btnlike" for="addFile">+ Video file</label><input type="file" id="addFile" accept="video/*" hidden>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="cams" id="cams" aria-label="Camera feeds"></section>
+
+  <aside class="side">
+    <section class="panel">
+      <h2>Alert queue <span id="openCount" class="pill">0</span></h2>
+      <div id="queue" class="queue"><p class="muted">No open alerts. The simulated lobby triggers each rule within about 60 seconds.</p></div>
+    </section>
+    <section class="panel">
+      <h2>Rules</h2>
+      <label class="slider"><span>Loitering after <b id="vLoiter">8</b>s</span><input type="range" id="loiterSeconds" min="3" max="30" value="8"></label>
+      <label class="slider"><span>Crowd size ≥ <b id="vCrowd">5</b></span><input type="range" id="crowdSize" min="2" max="12" value="5"></label>
+      <label class="slider"><span>Unattended bag after <b id="vBag">10</b>s</span><input type="range" id="unattendedSeconds" min="3" max="60" value="10"></label>
+      <label class="check"><input type="checkbox" id="privacy" checked> Privacy mode (blur people)</label>
+      <label class="check"><input type="checkbox" id="sound" checked> Sound for high/critical alerts</label>
+    </section>
+    <section class="panel">
+      <h2>Audit log <button class="link" id="export">export JSON</button></h2>
+      <ol id="log" class="log"></ol>
+    </section>
+    <p class="muted small">Detection: <code>Xenova/yolos-tiny</code> via transformers.js, running locally in your browser. <span id="model">Model loads when you add a real camera.</span></p>
+  </aside>
+</main>
+
+<template id="tileTpl">
+  <article class="tile">
+    <header><span class="name"></span><span class="live">● LIVE</span><span class="fps"></span>
+      <span class="tile-actions"><button class="zoneBtn" title="Draw a zone">✎ zone</button><button class="clearZones" title="Remove zones">⌫</button><button class="close" title="Remove camera">✕</button></span>
+    </header>
+    <div class="view"><canvas class="screen"></canvas><div class="hint" hidden>Click to add points · double-click to finish</div></div>
+  </article>
+</template>
+
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
