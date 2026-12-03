@@ -6,7 +6,7 @@ Everything runs locally: frames never leave the machine, and there is no server 
 
 **Live demo:** https://kenkaneki132.github.io/sentinel/ (opens with a simulated lobby camera that triggers every rule in about 60 seconds)
 
-> **Inspiration:** [Hawkwatch](https://stanforddaily.com/2025/02/18/treehacks-awards-200000-in-prizes-to-students-from-around-the-world/), the TreeHacks 2025 grand-prize winner, monitored several surveillance streams and let users dismiss or report real-time alerts. Sentinel is an independent, from-scratch take on that idea, focused on privacy (on-device inference, person pixelation) and explainable, testable rules. It shares no code with Hawkwatch.
+> **Why I built this:** A few packages went missing from my apartment building's lobby. The building had cameras, but nobody watches hours of footage, so the recordings only helped after the fact, if at all. I wanted to see how far a single browser tab could go as the "someone watching": flag the moments worth a look, explain why each alert fired, and do it without sending a single frame to a cloud service. Sentinel is that experiment, with privacy (on-device inference, person pixelation) and testable rules as the main goals.
 
 ## Features
 
@@ -60,7 +60,6 @@ The first run downloads the object-detection model and caches it. Webcams need `
 
 - YOLOS-tiny is a small COCO detector. It is good enough for a demo, not a certified safety system. Fall detection uses a posture heuristic, not a pose model.
 - In the embedded browser I tested with, the model **loaded** inside the Web Worker but **inference never returned**. Sentinel detects the stall and switches to main-thread inference automatically. Detection itself was verified on frames through the main-thread path (YOLOS returned the expected COCO objects); I could not test a live webcam in that environment.
-- Hawkwatch is credited as inspiration only.
 
 ## License
 
